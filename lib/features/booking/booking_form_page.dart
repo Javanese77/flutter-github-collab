@@ -323,7 +323,7 @@ class _BookingPreviewPlaceholderPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Objek Booking siap dikirim ke fitur Pembayaran (Anggota B):',
+                  'Ringkasan data booking siap dikirim ke halaman pembayaran:',
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 12),

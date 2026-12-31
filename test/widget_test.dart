@@ -13,6 +13,6 @@ void main() {
     expect(find.text('Standard Cozy'), findsOneWidget);
     expect(find.text('Jelajah'), findsOneWidget);
     expect(find.text('Riwayat'), findsOneWidget);
-    expect(find.text('Pembayaran'), findsOneWidget);
+    expect(find.text('Profil'), findsOneWidget);
   });
 }

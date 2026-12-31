@@ -15,7 +15,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
   static const List<Widget> _pages = [
     HomePage(),
     _RiwayatTab(),
-    _PaymentPlaceholderTab(),
+    _ProfilTab(),
   ];
 
   @override
@@ -44,9 +44,9 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
             label: 'Riwayat',
           ),
           NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long_rounded),
-            label: 'Pembayaran',
+            icon: Icon(Icons.person_outline_rounded),
+            selectedIcon: Icon(Icons.person_rounded),
+            label: 'Profil',
           ),
         ],
       ),
@@ -106,8 +106,8 @@ class _RiwayatTab extends StatelessWidget {
   }
 }
 
-class _PaymentPlaceholderTab extends StatelessWidget {
-  const _PaymentPlaceholderTab();
+class _ProfilTab extends StatelessWidget {
+  const _ProfilTab();
 
   @override
   Widget build(BuildContext context) {
@@ -116,43 +116,84 @@ class _PaymentPlaceholderTab extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Transaksi & Pembayaran'),
+        title: const Text('Profil'),
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Card(
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
             child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+              padding: const EdgeInsets.all(16),
+              child: Row(
                 children: [
-                  Icon(
-                    Icons.payment_rounded,
-                    size: 56,
-                    color: colorScheme.primary,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Fitur Pembayaran (Anggota B)',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                  CircleAvatar(
+                    radius: 30,
+                    backgroundColor: colorScheme.primaryContainer,
+                    child: Icon(
+                      Icons.person_rounded,
+                      size: 32,
+                      color: colorScheme.onPrimaryContainer,
                     ),
-                    textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Halaman ringkasan pesanan, pilihan metode bayar, dan bukti booking akan dihubungkan dari features/payment/.',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Tamu SleepWell',
+                          style: textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'tamu@sleepwell.app',
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
-                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
           ),
-        ),
+          const SizedBox(height: 16),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(
+                    Icons.bed_outlined,
+                    color: colorScheme.primary,
+                  ),
+                  title: const Text('Preferensi Kamar'),
+                  subtitle: const Text('Bantal lembut, lantai tenang'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.credit_card_outlined,
+                    color: colorScheme.primary,
+                  ),
+                  title: const Text('Metode Pembayaran'),
+                  subtitle: const Text('Simulasi pembayaran tersedia'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.help_outline_rounded,
+                    color: colorScheme.primary,
+                  ),
+                  title: const Text('Bantuan & Layanan'),
+                  subtitle: const Text('Pusat bantuan SleepWell 24 jam'),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
