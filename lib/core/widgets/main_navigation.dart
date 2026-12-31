@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/booking/booking_form_page.dart';
 import '../../features/home/home_page.dart';
 
 class MainNavigationPage extends StatefulWidget {
@@ -15,7 +14,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
 
   static const List<Widget> _pages = [
     HomePage(),
-    BookingFormPage(),
+    _RiwayatTab(),
     _PaymentPlaceholderTab(),
   ];
 
@@ -40,9 +39,9 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
             label: 'Jelajah',
           ),
           NavigationDestination(
-            icon: Icon(Icons.calendar_month_outlined),
-            selectedIcon: Icon(Icons.calendar_month_rounded),
-            label: 'Booking',
+            icon: Icon(Icons.history_outlined),
+            selectedIcon: Icon(Icons.history_rounded),
+            label: 'Riwayat',
           ),
           NavigationDestination(
             icon: Icon(Icons.receipt_long_outlined),
@@ -50,6 +49,58 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
             label: 'Pembayaran',
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _RiwayatTab extends StatelessWidget {
+  const _RiwayatTab();
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Riwayat Booking'),
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.history_rounded,
+                    size: 56,
+                    color: colorScheme.primary,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Belum Ada Riwayat Booking',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Pilih kamar di tab Jelajah untuk mulai membuat pesanan.',
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

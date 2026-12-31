@@ -12,7 +12,7 @@ void main() {
     expect(find.text('Pilihan Kamar'), findsOneWidget);
     expect(find.text('Standard Cozy'), findsOneWidget);
     expect(find.text('Jelajah'), findsOneWidget);
-    expect(find.text('Booking'), findsOneWidget);
+    expect(find.text('Riwayat'), findsOneWidget);
     expect(find.text('Pembayaran'), findsOneWidget);
   });
 }
