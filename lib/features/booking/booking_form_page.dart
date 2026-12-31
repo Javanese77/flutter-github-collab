@@ -4,9 +4,9 @@ import '../../models/booking.dart';
 import '../home/room_model.dart';
 
 class BookingFormPage extends StatefulWidget {
-  final Room room;
+  final Room? room;
 
-  const BookingFormPage({super.key, required this.room});
+  const BookingFormPage({super.key, this.room});
 
   @override
   State<BookingFormPage> createState() => _BookingFormPageState();
@@ -17,10 +17,17 @@ class _BookingFormPageState extends State<BookingFormPage> {
   final _namaController = TextEditingController();
   final _emailController = TextEditingController();
 
+  late Room _selectedRoom;
   DateTime? _checkIn;
   DateTime? _checkOut;
   int _jumlahTamu = 1;
   String? _dateError;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedRoom = widget.room ?? sampleRooms.first;
+  }
 
   @override
   void dispose() {
@@ -85,11 +92,11 @@ class _BookingFormPageState extends State<BookingFormPage> {
       bookingId: 'SW-${DateTime.now().millisecondsSinceEpoch}',
       nama: _namaController.text.trim(),
       email: _emailController.text.trim(),
-      tipeKamar: widget.room.tipeKamar,
+      tipeKamar: _selectedRoom.tipeKamar,
       checkIn: _checkIn!,
       checkOut: _checkOut!,
       jumlahTamu: _jumlahTamu,
-      hargaPerMalam: widget.room.hargaPerMalam,
+      hargaPerMalam: _selectedRoom.hargaPerMalam,
     );
 
     // TODO(Anggota B): Hubungkan ke halaman ringkasan/pembayaran di features/payment/
@@ -110,7 +117,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
         (_checkIn != null && _checkOut != null && _checkOut!.isAfter(_checkIn!))
             ? _checkOut!.difference(_checkIn!).inDays
             : 0;
-    final estimasiTotal = jumlahMalam * widget.room.hargaPerMalam;
+    final estimasiTotal = jumlahMalam * _selectedRoom.hargaPerMalam;
 
     return Scaffold(
       appBar: AppBar(
@@ -121,18 +128,49 @@ class _BookingFormPageState extends State<BookingFormPage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Card(
-              child: ListTile(
-                leading: Icon(widget.room.ikon, color: colorScheme.primary),
-                title: Text(
-                  widget.room.tipeKamar,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+            if (widget.room == null)
+              DropdownButtonFormField<Room>(
+                initialValue: _selectedRoom,
+                decoration: const InputDecoration(
+                  labelText: 'Pilih Tipe Kamar',
+                  prefixIcon: Icon(Icons.hotel_rounded),
                 ),
-                subtitle: Text(
-                  '${formatRupiah(widget.room.hargaPerMalam)} / malam • Maks. ${widget.room.kapasitasTamu} tamu',
+                items: sampleRooms
+                    .map(
+                      (room) => DropdownMenuItem<Room>(
+                        value: room,
+                        child: Text(
+                          '${room.tipeKamar} (${formatRupiah(room.hargaPerMalam)})',
+                        ),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (room) {
+                  if (room == null) return;
+                  setState(() {
+                    _selectedRoom = room;
+                    if (_jumlahTamu > _selectedRoom.kapasitasTamu) {
+                      _jumlahTamu = _selectedRoom.kapasitasTamu;
+                    }
+                  });
+                },
+              )
+            else
+              Card(
+                child: ListTile(
+                  leading: Icon(
+                    _selectedRoom.ikon,
+                    color: colorScheme.primary,
+                  ),
+                  title: Text(
+                    _selectedRoom.tipeKamar,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    '${formatRupiah(_selectedRoom.hargaPerMalam)} / malam • Maks. ${_selectedRoom.kapasitasTamu} tamu',
+                  ),
                 ),
               ),
-            ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _namaController,
@@ -221,7 +259,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
                           ),
                         ),
                         IconButton(
-                          onPressed: _jumlahTamu < widget.room.kapasitasTamu
+                          onPressed: _jumlahTamu < _selectedRoom.kapasitasTamu
                               ? () => setState(() => _jumlahTamu++)
                               : null,
                           icon: const Icon(Icons.add_circle_outline),

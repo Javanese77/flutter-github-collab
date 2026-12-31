@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
-import 'features/home/home_page.dart';
+import 'core/widgets/main_navigation.dart';
 
 void main() {
   runApp(const SleepWellApp());
@@ -16,7 +16,7 @@ class SleepWellApp extends StatelessWidget {
       title: 'SleepWell',
       debugShowCheckedModeBanner: false,
       theme: SleepWellTheme.lightTheme,
-      home: const HomePage(),
+      home: const MainNavigationPage(),
     );
   }
 }
